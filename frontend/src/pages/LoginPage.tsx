@@ -38,7 +38,7 @@ export function LoginPage() {
 
   // The hosted backend sleeps when idle and restarts on deploy: keep retrying until it answers,
   // so the demo personas always appear once it is up (instead of silently never showing).
-  const wake = { retry: true, retryDelay: (n: number) => Math.min(2000 * (n + 1), 6000) } as const;
+  const wake = { retry: true, retryDelay: (n: number) => Math.min(3000 * 2 ** n, 20000) } as const; // gentle: a sleeping free host rate-limits wake-ups
   const health = useQuery({ queryKey: ["health"], queryFn: () => api<Health>("/health"), ...wake });
   const personas = useQuery({
     queryKey: ["demo-personas"],
